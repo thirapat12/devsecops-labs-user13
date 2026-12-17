@@ -1,0 +1,39 @@
+name: lab5-devsecops
+on:
+  push:
+    branches: [main]
+    paths: ["lab5-app/**", ".github/workflows/lab5.yml", "sonar-project.properties"]
+  workflow_dispatch:
+ 
+permissions:
+  contents: read
+ 
+jobs:
+  build_and_scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: lab5-app
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: lab5-app/package-lock.json
+      - name: Install dependencise package-lock.json
+        run: npm ci
+      - name: Run Unittest & Coverage
+        run: npm test
+      - name: SonarCloud & qualitygate
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
+        timeout-minutes: 8
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: -Dsonar.qualitygate.wait=true
+      - name: Dependencies audit focus critical high
+        run: npm audit --omit=dev --audit-level=high
