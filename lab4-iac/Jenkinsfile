@@ -1,5 +1,5 @@
 pipeline {
-  agent { label 'linuxs-terraform' }
+  agent { label 'linux-terraform' }
   parameters {
     choice(name: 'ACTION', choices: ['apply', 'destroy'], description: 'apply = สร้าง/อัปเดต, destroy = ลบ')
   }
