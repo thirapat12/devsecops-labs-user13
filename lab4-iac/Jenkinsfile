@@ -27,7 +27,7 @@ pipeline {
         {
             dir('lab4-iac')
             {
-                scripts
+                script
                 {
                     def destroyFlag = params.ACTION == 'destroy' ? '-destroy' : ''
                     sh "terraform plan -input=false ${destroyFlag} -out tf.plan"
