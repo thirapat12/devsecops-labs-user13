@@ -28,7 +28,7 @@ pipeline {
     {
         steps 
         { 
-            echo 'IAC JUBJUB'
+            echo 'IAC SCAN CHECKOV NAJA JUBJUB'
             sh 'checkov -d lab4-iac --framework terraform --compact --check CKV_AZURE_10,CKV_AZURE_190,CKV_AZURE_59' 
         }
     }
@@ -59,7 +59,7 @@ pipeline {
     {
         steps
         {
-            echo 'APPLY JUBJUB WAIT IT FOR NAJA'
+            echo 'APPLY JUBJUB WAIT FOR IT NAJA'
             dir('lab4-iac')
             {
                 sh 'terraform apply -input=false tf.plan'
