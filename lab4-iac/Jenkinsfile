@@ -13,11 +13,22 @@ pipeline {
     disableConcurrentBuilds()
   }
   stages {
-    stage('Init')     { steps { dir('lab4-iac') { sh 'terraform init -input=false' } } }
+    stage('Init')     
+    { 
+        steps 
+        {
+            dir('lab4-iac') 
+            {
+                echo 'INIT JUBJUB'
+                sh 'terraform init -input=false' 
+            } 
+        } 
+    }
     stage('IaC Scan') 
     {
         steps 
         { 
+            echo 'IAC JUBJUB'
             sh 'checkov -d lab4-iac --framework terraform --compact --check CKV_AZURE_10,CKV_AZURE_190,CKV_AZURE_59' 
         }
     }
@@ -25,6 +36,7 @@ pipeline {
     {
         steps
         {
+            echo 'PLAN NAJA JUBJUB'
             dir('lab4-iac')
             {
                 script
@@ -39,6 +51,7 @@ pipeline {
     { 
         steps 
         { 
+            echo 'WAITING APPROVE JUBJUB'
             input message: "Apply this plan (${params.ACTION}) to Azure?" 
         } 
     }
@@ -46,6 +59,7 @@ pipeline {
     {
         steps
         {
+            echo 'APPLY JUBJUB WAIT IT FOR NAJA'
             dir('lab4-iac')
             {
                 sh 'terraform apply -input=false tf.plan'
